@@ -11,9 +11,9 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.95%",
     "time": 402,
-    "timeDay": 266,
-    "timeWeek": 346,
-    "timeMonth": 357,
+    "timeDay": 336,
+    "timeWeek": 354,
+    "timeMonth": 359,
     "timeYear": 414,
     "dailyMinutesDown": {
       "2026-01-26": 36,
@@ -35,10 +35,10 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.98%",
     "time": 237,
-    "timeDay": 174,
-    "timeWeek": 194,
-    "timeMonth": 248,
-    "timeYear": 234,
+    "timeDay": 243,
+    "timeWeek": 208,
+    "timeMonth": 250,
+    "timeYear": 235,
     "dailyMinutesDown": {
       "2026-05-10": 105
     }
@@ -54,11 +54,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.90%",
-    "time": 457,
-    "timeDay": 270,
-    "timeWeek": 378,
-    "timeMonth": 409,
-    "timeYear": 440,
+    "time": 458,
+    "timeDay": 515,
+    "timeWeek": 426,
+    "timeMonth": 420,
+    "timeYear": 441,
     "dailyMinutesDown": {
       "2026-01-06": 16,
       "2026-01-11": 24,
@@ -84,10 +84,10 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.96%",
     "time": 143,
-    "timeDay": 107,
-    "timeWeek": 160,
-    "timeMonth": 217,
-    "timeYear": 173,
+    "timeDay": 168,
+    "timeWeek": 169,
+    "timeMonth": 218,
+    "timeYear": 174,
     "dailyMinutesDown": {
       "2026-01-11": 23,
       "2026-01-29": 36,
@@ -101,10 +101,10 @@
     "url": "smtp.mailpace.com",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "smtp-server",
-    "status": "up",
+    "status": "down",
     "uptime": "99.79%",
-    "uptimeDay": "82.64%",
-    "uptimeWeek": "71.54%",
+    "uptimeDay": "82.62%",
+    "uptimeWeek": "75.80%",
     "uptimeMonth": "86.75%",
     "uptimeYear": "98.82%",
     "time": 11,
@@ -132,7 +132,8 @@
       "2026-12-16": 382,
       "2026-12-17": 19,
       "2026-12-18": 28,
-      "2026-12-19": 250
+      "2026-12-19": 250,
+      "2026-12-20": 0
     }
   }
 ]
