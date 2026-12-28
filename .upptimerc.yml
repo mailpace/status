@@ -65,8 +65,9 @@ status-website:
         if (Number.isNaN(date.getTime())) return "Invalid Date";
         return `${formatDate(date)} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
       };
-      Date.prototype.toLocaleDateString = function () {
-        return formatDate(this);
+      Date.prototype.toLocaleDateString = function (...args) {
+        // Group headings by date (no locale arg), but show UTC time on displayed headings.
+        return args.length ? formatDateTime(this) : formatDate(this);
       };
       Date.prototype.toLocaleString = function () {
         return formatDateTime(this);
