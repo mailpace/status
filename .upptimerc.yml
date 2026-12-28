@@ -3,27 +3,50 @@ owner: mailpace # Your GitHub organization or username, where this repository li
 repo: status # The name of this repository
 
 sites:
-  - name: Application
+  - name: Email API & Dashboard
+    slug: application
     url: https://app.mailpace.com/health
+  - name: SMTP Server
+    check: "tcp-ping"
+    url: smtp.mailpace.com
+    port: 587
+    icon: https://status.mailpace.com/mailpace-icon.png
   - name: Documentation
     url: https://docs.mailpace.com
   - name: Blog
     url: https://blog.mailpace.com
   - name: Landing Page
     url: https://mailpace.com
-  - name: SMTP Server
-    check: "tcp-ping"
-    url: smtp.mailpace.com
-    port: 587
 
 status-website:
   # Add your custom domain name, or remove the `cname` line if you don't have a domain
   # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
   cname: status.mailpace.com
   # baseUrl: /status
-  logoUrl: https://mailpace.com/favicon.ico
   name: MailPace Status
-  introTitle: Fast & Reliable Transactional Email Service
+  logoUrl: https://status.mailpace.com/mailpace-icon.png
+  favicon: https://status.mailpace.com/mailpace-icon.png
+  introTitle: MailPace Service Status
+  introMessage: |
+    Live status and incident history for MailPace email delivery, SMTP, and
+    dashboard services. Need help? [Contact support](mailto:support@mailpace.com).
+  navbar:
+    - title: Status
+      href: /
+    - title: Documentation
+      href: https://docs.mailpace.com
+    - title: Changelog
+      href: https://mailpace.com/blog/category/changelog
+    - title: Support
+      href: mailto:support@mailpace.com
+  metaTags:
+    - name: description
+      content: "Live status and incident history for MailPace email delivery, SMTP, and dashboard services."
+
+i18n:
+  overallUptime: "Uptime (selected period): $UPTIME"
+  averageResponseTime: "Average check latency: $TIMEms"
+  footer: "[MailPace](https://mailpace.com) status page · [Open source]($REPO) · Powered by [Upptime](https://upptime.js.org)"
 
 # Upptime also supports notifications, assigning issues, and more
 # See https://upptime.js.org/docs/configuration
