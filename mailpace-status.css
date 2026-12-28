@@ -1,0 +1,326 @@
+:root {
+  color-scheme: light dark;
+
+  /* MailPace status palette */
+  --body-background-color: #f4f6f6;
+  --body-text-color: #1f2d33;
+  --card-background-color: #ffffff;
+  --card-border-color: #d9e2e4;
+  --nav-background-color: #1d2429;
+  --nav-border-bottom-color: #2d373e;
+  --nav-current-border-bottom-color: #f4900c;
+  --up-border-left-color: #2f9e6f;
+  --down-border-left-color: #d95362;
+  --degraded-border-left-color: #d59a2b;
+  --down-background-color: #fff0f1;
+  --up-color-color: #1f2d33;
+  --down-color-color: #7b2631;
+  --degraded-color-color: #604813;
+  --tag-color: #ffffff;
+  --tag-up-background-color: #2f9e6f;
+  --tag-down-background-color: #d95362;
+  --tag-degraded-background-color: #d59a2b;
+  --change-background-color: #fdebd3;
+  --code-color: #8a4f06;
+  --code-background-color: #f6eee2;
+  --error-button-border-color: #1a46ad;
+  --error-button-background-color: #3867d6;
+  --error-button-color: #ffffff;
+  --submit-button-border-color: #1a46ad;
+  --submit-button-background-color: #3867d6;
+  --submit-button-color: #ffffff;
+  --graph-opacity: 1;
+  --graph-filter: none;
+
+  --mailpace-accent: #f4900c;
+  --mailpace-link: #1b6ea8;
+  --mailpace-text-muted: #61737a;
+  --mailpace-bar-up: #2f9e6f;
+  --mailpace-bar-minor: #e4ae3a;
+  --mailpace-bar-major: #df7835;
+  --mailpace-bar-down: #d95362;
+  --mailpace-bar-no-data: #dce4e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --body-background-color: #10171b;
+    --body-text-color: #e6edf0;
+    --card-background-color: #192228;
+    --card-border-color: #2a3840;
+    --nav-background-color: #0c1215;
+    --nav-border-bottom-color: #243038;
+    --nav-current-border-bottom-color: #f4900c;
+    --up-border-left-color: #45b986;
+    --down-border-left-color: #eb6675;
+    --degraded-border-left-color: #e0aa3d;
+    --down-background-color: #3a1a20;
+    --up-color-color: #e6edf0;
+    --down-color-color: #ffd7dc;
+    --degraded-color-color: #ffe7ba;
+    --change-background-color: #6d4a16;
+    --code-color: #f2b66d;
+    --code-background-color: #2b2620;
+
+    --mailpace-link: #7fc4f0;
+    --mailpace-text-muted: #9bacb3;
+    --mailpace-bar-up: #45b986;
+    --mailpace-bar-no-data: #2a3740;
+  }
+}
+
+body {
+  padding-bottom: 1.5rem;
+}
+
+.container {
+  max-width: 1040px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+a {
+  color: var(--mailpace-link);
+}
+
+#sapper nav {
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+#sapper nav .container {
+  min-height: 3.25rem;
+}
+
+#sapper nav .logo {
+  color: #ffffff;
+  margin-right: 1rem;
+  padding: 0.35rem 0;
+}
+
+#sapper nav .logo img {
+  height: 1.7rem !important;
+  width: auto;
+  margin-right: 0.55rem;
+  border-radius: 0.2rem;
+}
+
+#sapper nav ul a {
+  color: #ffffff;
+  font-size: 0.93rem;
+  margin-left: 0.45rem;
+  padding: 0.65rem 0.65rem !important;
+}
+
+#sapper nav ul a:hover {
+  color: var(--mailpace-accent);
+}
+
+#sapper nav [aria-current] {
+  border-bottom-color: var(--nav-current-border-bottom-color);
+}
+
+header {
+  margin-bottom: 1rem !important;
+}
+
+header h1 {
+  color: var(--body-text-color);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+header p.lead {
+  color: var(--mailpace-text-muted);
+  font-size: 1rem !important;
+  line-height: 1.5;
+  max-width: 48rem;
+}
+
+/* Make the all-systems banner shallower. */
+#sapper main.container > section:first-of-type > article.up {
+  border-radius: 0.35rem;
+  line-height: 1.35;
+  margin-top: 0;
+  padding: 0.55rem 0.85rem !important;
+}
+
+/* Compact, single-column service list with 90-day availability strips. */
+#sapper section.live-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+#sapper .mailpace-history-heading {
+  justify-content: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+#sapper .mailpace-history-heading form {
+  display: none !important;
+}
+
+#sapper section.live-status article {
+  background-image: none !important;
+  border-radius: 0.45rem;
+  border-left-width: 1px;
+  box-shadow: 0 1px 2px rgb(15 40 45 / 8%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0 !important;
+  padding: 0.75rem 0.85rem 0.8rem !important;
+}
+
+#sapper section.live-status article .mailpace-card-top {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+#sapper section.live-status article h4 {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  font-size: 1rem;
+  gap: 0.5rem;
+  margin: 0 !important;
+  min-width: 0;
+}
+
+#sapper section.live-status article h4::before {
+  background: var(--mailpace-text-muted);
+  border-radius: 50%;
+  content: "";
+  flex: 0 0 0.5rem;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+#sapper section.live-status article.up h4::before {
+  background: var(--mailpace-bar-up);
+}
+
+#sapper section.live-status article.degraded h4::before {
+  background: var(--mailpace-bar-minor);
+}
+
+#sapper section.live-status article.down h4::before {
+  background: var(--mailpace-bar-down);
+}
+
+#sapper section.live-status article h4 img.icon {
+  height: 0.95rem !important;
+  margin: 0 !important;
+}
+
+#sapper section.live-status article h4 a {
+  color: inherit;
+  overflow: hidden;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sapper section.live-status article .mailpace-uptime {
+  color: var(--body-text-color);
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+#sapper section.live-status article .mailpace-uptime .data {
+  padding: 0 !important;
+}
+
+.mailpace-availability-bars {
+  align-items: stretch;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  height: 2rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.mailpace-availability-bars .mailpace-day {
+  background: var(--mailpace-bar-no-data);
+  border-radius: 1px;
+  flex: 1 1 0;
+  min-width: 1px;
+  position: relative;
+}
+
+.mailpace-availability-bars .mailpace-day[data-tier="up"] {
+  background: var(--mailpace-bar-up);
+}
+
+.mailpace-availability-bars .mailpace-day[data-tier="minor"] {
+  background: var(--mailpace-bar-minor);
+}
+
+.mailpace-availability-bars .mailpace-day[data-tier="major"] {
+  background: var(--mailpace-bar-major);
+}
+
+.mailpace-availability-bars .mailpace-day[data-tier="outage"] {
+  background: var(--mailpace-bar-down);
+}
+
+.mailpace-availability-bars .mailpace-day:hover {
+  filter: brightness(0.9);
+}
+
+.mailpace-availability-bars .mailpace-day::after {
+  background: #1f2d33;
+  border: 1px solid #0f272b;
+  border-radius: 0.3rem;
+  bottom: calc(100% + 0.4rem);
+  color: #ffffff;
+  content: attr(data-tip);
+  display: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+  left: 50%;
+  line-height: 1.35;
+  padding: 0.3rem 0.5rem;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: pre;
+  z-index: 5;
+}
+
+.mailpace-availability-bars .mailpace-day:hover::after {
+  display: block;
+}
+
+@media (max-width: 520px) {
+  #sapper nav .container {
+    min-height: 2.9rem;
+  }
+
+  #sapper nav ul a {
+    margin-left: 0.15rem;
+    padding: 0.55rem 0.35rem !important;
+  }
+
+  #sapper section.live-status article .mailpace-card-top {
+    gap: 0.4rem;
+  }
+
+  .mailpace-availability-bars {
+    gap: 1px;
+    height: 1.7rem;
+  }
+}
