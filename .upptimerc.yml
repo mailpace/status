@@ -56,7 +56,7 @@ status-website:
     - title: Documentation
       href: https://docs.mailpace.com
     - title: Changelog
-      href: https://mailpace.com/blog/category/changelog
+      href: https://mailpace.com/category/changelog
     - title: Support
       href: mailto:support@mailpace.com
   # Display dates as locale-independent ISO 8601 in UTC across the whole site.
