@@ -32,6 +32,13 @@ status-website:
   name: MailPace Status
   logoUrl: https://status.mailpace.com/mailpace-icon.png
   favicon: https://status.mailpace.com/mailpace-icon.png
+  themeUrl: https://status.mailpace.com/mailpace-status.css
+  links:
+    - rel: stylesheet
+      href: https://status.mailpace.com/mailpace-status.css
+  scripts:
+    - src: https://status.mailpace.com/availability-bars.js
+      async: true
   introTitle: MailPace Service Status
   introMessage: |
     Live status and incident history for MailPace email delivery, SMTP,
