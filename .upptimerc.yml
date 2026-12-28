@@ -11,6 +11,12 @@ sites:
     url: smtp.mailpace.com
     port: 587
     icon: https://status.mailpace.com/mailpace-icon.png
+  - name: Inbound Email
+    check: "tcp-ping"
+    url: inbound.mailpace.com
+    # GitHub-hosted runners block outbound port 25; check the same SMTP host on 587.
+    port: 587
+    icon: https://status.mailpace.com/mailpace-icon.png
   - name: Documentation
     url: https://docs.mailpace.com
   - name: Blog
@@ -28,8 +34,9 @@ status-website:
   favicon: https://status.mailpace.com/mailpace-icon.png
   introTitle: MailPace Service Status
   introMessage: |
-    Live status and incident history for MailPace email delivery, SMTP, and
-    dashboard services. Need help? [Contact support](mailto:support@mailpace.com).
+    Live status and incident history for MailPace email delivery, SMTP,
+    inbound email, and dashboard services. Need help?
+    [Contact support](mailto:support@mailpace.com).
   navbar:
     - title: Status
       href: /
@@ -41,7 +48,7 @@ status-website:
       href: mailto:support@mailpace.com
   metaTags:
     - name: description
-      content: "Live status and incident history for MailPace email delivery, SMTP, and dashboard services."
+      content: "Live status and incident history for MailPace email delivery, SMTP, inbound email, and dashboard services."
 
 i18n:
   overallUptime: "Uptime (selected period): $UPTIME"
