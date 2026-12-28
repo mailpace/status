@@ -14,7 +14,7 @@ sites:
   - name: SMTP Server
     check: "tcp-ping"
     url: smtp.mailpace.com
-    port: 25
+    port: 587
 
 status-website:
   # Add your custom domain name, or remove the `cname` line if you don't have a domain
