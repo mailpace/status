@@ -102,15 +102,15 @@
     "url": "smtp.mailpace.com",
     "icon": "https://icons.duckduckgo.com/ip3/null.ico",
     "slug": "smtp-server",
-    "status": "down",
+    "status": "up",
     "uptime": "99.75%",
-    "uptimeDay": "99.98%",
+    "uptimeDay": "99.95%",
     "uptimeWeek": "90.13%",
     "uptimeMonth": "86.26%",
     "uptimeYear": "98.57%",
     "time": 11,
-    "timeDay": 0,
-    "timeWeek": 25,
+    "timeDay": 9,
+    "timeWeek": 24,
     "timeMonth": 22,
     "timeYear": 11,
     "dailyMinutesDown": {
@@ -141,7 +141,7 @@
       "2026-12-25": 357,
       "2026-12-24": 145,
       "2026-12-26": 270,
-      "2026-12-28": 0
+      "2026-12-28": 1
     }
   }
 ]
