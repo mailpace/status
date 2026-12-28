@@ -46,6 +46,25 @@ status-website:
       href: https://mailpace.com/blog/category/changelog
     - title: Support
       href: mailto:support@mailpace.com
+  # Display dates as locale-independent ISO 8601 in UTC across the whole site.
+  js: |
+    (() => {
+      const pad = (value) => String(value).padStart(2, "0");
+      const formatDate = (date) => {
+        if (Number.isNaN(date.getTime())) return "Invalid Date";
+        return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+      };
+      const formatDateTime = (date) => {
+        if (Number.isNaN(date.getTime())) return "Invalid Date";
+        return `${formatDate(date)} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
+      };
+      Date.prototype.toLocaleDateString = function () {
+        return formatDate(this);
+      };
+      Date.prototype.toLocaleString = function () {
+        return formatDateTime(this);
+      };
+    })();
   metaTags:
     - name: description
       content: "Live status and incident history for MailPace email delivery, SMTP, inbound email, and dashboard services."
