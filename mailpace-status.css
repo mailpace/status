@@ -36,7 +36,8 @@
   --mailpace-link: #1b6ea8;
   --mailpace-text-muted: #61737a;
   --mailpace-bar-up: #2f9e6f;
-  --mailpace-bar-minor: #e4ae3a;
+  --mailpace-bar-minor: #f0c75e;
+  --mailpace-bar-degraded: #e4ae3a;
   --mailpace-bar-major: #df7835;
   --mailpace-bar-down: #d95362;
   --mailpace-bar-no-data: #dce4e6;
@@ -65,6 +66,8 @@
     --mailpace-link: #7fc4f0;
     --mailpace-text-muted: #9bacb3;
     --mailpace-bar-up: #45b986;
+    --mailpace-bar-minor: #c9b06a;
+    --mailpace-bar-degraded: #e0aa3d;
     --mailpace-bar-no-data: #2a3740;
   }
 }
@@ -266,6 +269,10 @@ header p.lead {
 
 .mailpace-availability-bars .mailpace-day[data-tier="minor"] {
   background: var(--mailpace-bar-minor);
+}
+
+.mailpace-availability-bars .mailpace-day[data-tier="degraded"] {
+  background: var(--mailpace-bar-degraded);
 }
 
 .mailpace-availability-bars .mailpace-day[data-tier="major"] {

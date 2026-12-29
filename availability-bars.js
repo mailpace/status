@@ -7,6 +7,10 @@
   "use strict";
 
   const rawBase = "https://raw.githubusercontent.com/mailpace/status/master";
+  const degradedIssuesUrl =
+    "https://api.github.com/repos/mailpace/status/issues?state=all&labels=degraded&per_page=100";
+  const degradedCacheKey = "mailpace-degraded-intervals-v1";
+  const degradedCacheTtl = 5 * 60 * 1000;
   const dayCount = 90;
   let sitesBySlug = new Map();
 
@@ -38,7 +42,84 @@
     }
   }
 
-  function uptimeRows(site, startTime) {
+  function readCachedDegradedIntervals() {
+    try {
+      const raw = localStorage.getItem(degradedCacheKey);
+      if (!raw) return null;
+      const cached = JSON.parse(raw);
+      if (
+        !cached ||
+        !Array.isArray(cached.intervals) ||
+        Date.now() - cached.savedAt > degradedCacheTtl
+      ) {
+        return null;
+      }
+      return cached.intervals;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function writeCachedDegradedIntervals(intervals) {
+    try {
+      localStorage.setItem(
+        degradedCacheKey,
+        JSON.stringify({ savedAt: Date.now(), intervals }),
+      );
+    } catch (_error) {}
+  }
+
+  async function loadDegradedIntervals() {
+    const cached = readCachedDegradedIntervals();
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(degradedIssuesUrl, {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store",
+      });
+      if (!response.ok) return [];
+      const issues = await response.json();
+      const intervals = issues
+        .map((issue) => ({
+          start: new Date(issue.created_at).getTime(),
+          end: issue.closed_at ? new Date(issue.closed_at).getTime() : Date.now(),
+          labels: (issue.labels || []).map((label) =>
+            typeof label === "string" ? label : label.name,
+          ),
+        }))
+        .filter(
+          (issue) =>
+            Number.isFinite(issue.start) &&
+            Number.isFinite(issue.end) &&
+            issue.end > issue.start,
+        );
+      writeCachedDegradedIntervals(intervals);
+      return intervals;
+    } catch (_error) {
+      return [];
+    }
+  }
+
+  function issueAppliesToSite(issue, summary) {
+    const componentLabels = issue.labels.filter((label) =>
+      label.startsWith("degraded-"),
+    );
+    if (componentLabels.includes(`degraded-${summary.slug}`)) return true;
+    if (componentLabels.length) return false;
+    // Legacy/current degraded incidents with only the `degraded` label apply to
+    // the MailPace app/API components, which share the same endpoint and history.
+    return summary.url === "https://app.mailpace.com/health";
+  }
+
+  function formatDuration(minutes) {
+    if (minutes >= 60) {
+      return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+    }
+    return `${minutes}m`;
+  }
+
+  function uptimeRows(site, startTime, degradedIntervals) {
     const now = new Date();
     const todayStart = Date.UTC(
       now.getUTCFullYear(),
@@ -59,7 +140,13 @@
       const dayEnd = dayStart + 1440 * 60000;
 
       if (!startTime || startTime.getTime() >= dayEnd) {
-        rows.push({ key, tier: "nodata", minutesDown: null, observed: 0 });
+        rows.push({
+          key,
+          tier: "nodata",
+          minutesDown: null,
+          degradedMinutes: 0,
+          observed: 0,
+        });
         continue;
       }
 
@@ -72,14 +159,27 @@
       if (dayStart === todayStart) observed = Math.min(observed, todayElapsed);
 
       if (!observed) {
-        rows.push({ key, tier: "nodata", minutesDown: null, observed: 0 });
+        rows.push({
+          key,
+          tier: "nodata",
+          minutesDown: null,
+          degradedMinutes: 0,
+          observed: 0,
+        });
         continue;
       }
 
       const reported = Number((site.dailyMinutesDown || {})[key] || 0);
       const minutesDown = Math.min(Math.max(0, reported), observed);
       const downFraction = minutesDown / observed;
-      const tier =
+      const degradedMinutes = Math.round(
+        degradedIntervals.reduce((total, issue) => {
+          const from = Math.max(observedFrom, issue.start);
+          const to = Math.min(observedTo, issue.end);
+          return total + Math.max(0, to - from) / 60000;
+        }, 0),
+      );
+      let tier =
         minutesDown === 0
           ? "up"
           : downFraction < 0.01
@@ -87,8 +187,9 @@
             : downFraction < 0.05
               ? "major"
               : "outage";
+      if (minutesDown === 0 && degradedMinutes > 0) tier = "degraded";
 
-      rows.push({ key, tier, minutesDown, observed });
+      rows.push({ key, tier, minutesDown, degradedMinutes, observed });
     }
 
     return rows;
@@ -96,16 +197,15 @@
 
   function describe(row) {
     if (row.minutesDown === null) return "Not yet monitored";
-    if (!row.minutesDown) return "No downtime recorded";
-    if (row.minutesDown >= 60) {
-      const hours = Math.floor(row.minutesDown / 60);
-      const minutes = row.minutesDown % 60;
-      return `${hours}h ${minutes}m downtime`;
+    const parts = [];
+    if (row.minutesDown) parts.push(`${formatDuration(row.minutesDown)} downtime`);
+    if (row.degradedMinutes) {
+      parts.push(`${formatDuration(row.degradedMinutes)} degraded`);
     }
-    return `${row.minutesDown}m downtime`;
+    return parts.length ? parts.join(" · ") : "No downtime recorded";
   }
 
-  function addBars(article, site, startTime) {
+  function addBars(article, site, startTime, degradedIntervals) {
     if (article.dataset.availabilityBars === "true") return;
 
     const heading = article.querySelector("h4");
@@ -127,7 +227,7 @@
     uptimeBlock.replaceChildren(uptimeValue);
     valueBlocks.slice(1).forEach((block) => block.remove());
 
-    const rows = uptimeRows(site, startTime);
+    const rows = uptimeRows(site, startTime, degradedIntervals);
     const observed = rows.reduce((total, row) => total + row.observed, 0);
     const downtime = rows.reduce(
       (total, row) => total + (row.minutesDown === null ? 0 : row.minutesDown),
@@ -178,7 +278,14 @@
       .forEach((article) => {
         const slug = slugFor(article);
         const site = slug && sitesBySlug.get(slug);
-        if (site) addBars(article, site.summary, site.startTime);
+        if (site) {
+          addBars(
+            article,
+            site.summary,
+            site.startTime,
+            site.degradedIntervals,
+          );
+        }
       });
   }
 
@@ -189,12 +296,16 @@
       });
       if (!response.ok) return;
       const summaries = await response.json();
+      const degradedIssues = await loadDegradedIntervals();
       const entries = await Promise.all(
         summaries.map(async (summary) => [
           summary.slug,
           {
             summary,
             startTime: await loadStartTime(summary.slug),
+            degradedIntervals: degradedIssues.filter((issue) =>
+              issueAppliesToSite(issue, summary),
+            ),
           },
         ]),
       );
